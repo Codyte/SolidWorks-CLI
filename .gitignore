@@ -1,0 +1,19 @@
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Never allow source code, compiled binaries, licenses, or local runtime state in this public showcase repo
+*.cs
+*.dll
+*.exe
+*.pdb
+*.lic
+*.xml
+*.zip
+runtime/
+workspace/
+.env

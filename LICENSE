@@ -1,0 +1,33 @@
+Copyright © 2026 START Automação Industrial Ltda (CNPJ 67.756.261/0001-07). All rights reserved.
+
+PROPRIETARY SOFTWARE — PUBLIC SHOWCASE AND DOCUMENTATION REPOSITORY
+
+This repository (`Codyte/SolidWorks-CLI`) publishes public product documentation, verb reference summaries,
+and security disclosure guidelines for SolidWorks-CLI. It contains no source code and no executable
+binaries.
+
+SolidWorks-CLI — including all source code, compiled executables, libraries, scripts, installers,
+sealed knowledge-base files (`solid-kb1`), license files (`solid.lic`), and accompanying documentation —
+is 100% proprietary and confidential commercial software owned by START Automação Industrial Ltda.
+
+No license, express or implied, is granted by this repository to use, copy, modify, merge, publish,
+distribute, sublicense, reverse engineer, decompile, disassemble, or sell SolidWorks-CLI or any portion
+of its documentation or software without the prior written permission of START Automação Industrial Ltda,
+except as expressly permitted by a valid commercial End User License Agreement (EULA) published at
+https://startautomation.com.br/solidworks-cli/eula and accompanied by an authentic `solid.lic` file
+issued by START Automação Industrial Ltda.
+
+TRADEMARK AND INDEPENDENCE NOTICE
+
+SOLIDWORKS is a registered trademark of Dassault Systèmes SOLIDWORKS Corporation. SolidWorks-CLI is an
+independent software product developed by START Automação Industrial Ltda and is not affiliated with,
+authorized by, sponsored by, or endorsed by Dassault Systèmes or Dassault Systèmes SOLIDWORKS Corporation.
+SolidWorks-CLI automates a SOLIDWORKS installation separately licensed by the user through the public
+SOLIDWORKS COM API (late-bound) and includes or redistributes zero SOLIDWORKS binaries or interop
+libraries.
+
+DISCLAIMER
+
+THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT.
