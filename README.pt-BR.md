@@ -2,7 +2,7 @@
 
 # SolidWorks-CLI
 
-[![Versão](https://img.shields.io/badge/versão-v0.33.0-0a6f94)](https://startautomation.com.br/solidworks-cli/)
+[![Versão](https://img.shields.io/badge/versão-v0.34.0-0a6f94)](https://startautomation.com.br/solidworks-cli/)
 [![Código](https://img.shields.io/badge/código-privado-334155)](LICENSE)
 [![Licença](https://img.shields.io/badge/licença-proprietária-b91c1c)](LICENSE)
 [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4)](https://startautomation.com.br/solidworks-cli/)

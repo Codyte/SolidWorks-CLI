@@ -1,4 +1,4 @@
-# SolidWorks-CLI — Public Verb Reference (v0.33.0)
+# SolidWorks-CLI — Public Verb Reference (v0.34.0)
 
 Summary of all **92 verbs** grouped into 9 engineering families. Each entry lists only its command signature and a one-sentence summary.
 
