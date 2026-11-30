@@ -1,7 +1,6 @@
 [English](README.md) · Português (Brasil)
 
-# SolidWorks-CLI
-
+# SolidWorks-CLI — IA no SOLIDWORKS pelo seu agente
 [![Versão](https://img.shields.io/badge/versão-v0.34.0-0a6f94)](https://startautomation.com.br/solidworks-cli/)
 [![Código](https://img.shields.io/badge/código-privado-334155)](LICENSE)
 [![Licença](https://img.shields.io/badge/licença-proprietária-b91c1c)](LICENSE)
@@ -10,6 +9,9 @@
 [![Verbos](https://img.shields.io/badge/verbos-92-0a7f3f)](docs/VERBS.md)
 [![Escrita](https://img.shields.io/badge/escrita-dry--run%20por%20padrão-d97706)](SECURITY.md)
 [![Instalação](https://img.shields.io/badge/instalação-zero%20UAC-0f766e)](#instalação)
+
+
+> **Não é um servidor MCP.** O SolidWorks-CLI é uma linha de comando: qualquer agente de IA que execute comandos no terminal (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI) usa a ferramenta e recebe JSON. [Comparação: CLI, MCP e IA do fabricante](https://startautomation.com.br/solidworks-cli/ia-e-mcp/).
 
 **Automação de SOLIDWORKS assistida por IA via linha de comando — 92 verbos JSON sobre COM late-bound, simulação (dry-run) por padrão, zero UAC, e seus modelos CAD nunca saem da sua máquina.**
 

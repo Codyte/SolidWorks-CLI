@@ -1,7 +1,6 @@
 English · [Português (Brasil)](README.pt-BR.md)
 
-# SolidWorks-CLI
-
+# SolidWorks-CLI — AI for SOLIDWORKS from your agent
 [![Version](https://img.shields.io/badge/version-v0.34.0-0a6f94)](https://startautomation.com.br/en/solidworks-cli/)
 [![Source](https://img.shields.io/badge/source-private-334155)](LICENSE)
 [![License](https://img.shields.io/badge/license-proprietary-b91c1c)](LICENSE)
@@ -10,6 +9,9 @@ English · [Português (Brasil)](README.pt-BR.md)
 [![Verbs](https://img.shields.io/badge/verbs-92-0a7f3f)](docs/VERBS.md)
 [![Writes](https://img.shields.io/badge/writes-dry--run%20by%20default-d97706)](SECURITY.md)
 [![Install](https://img.shields.io/badge/install-zero%20UAC-0f766e)](#installation)
+
+
+> **Not an MCP server.** SolidWorks-CLI is a command line: any AI agent that runs terminal commands (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI) drives it and reads JSON back. [CLI vs MCP vs vendor AI, compared](https://startautomation.com.br/solidworks-cli/ia-e-mcp/) (in Portuguese).
 
 **AI-assisted SOLIDWORKS automation from the command line — 92 JSON verbs over late-bound COM, dry-run by default, zero UAC, and your CAD models never leave your computer.**
 
