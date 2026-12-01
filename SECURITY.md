@@ -48,8 +48,8 @@ bypass of these boundaries is treated as a security vulnerability:
   Dassault Systèmes).
 - Intentional destructive edits performed by an authorized local user who explicitly passes
   `--apply --confirm` on a writable path.
-- Trial abuse relying on provisioning a fresh VM with a new verified corporate email address
-  (documented design tradeoff to keep paid licenses 100% offline).
+- Trial abuse relying on provisioning a fresh VM with a new verified corporate email address,
+  or on restoring old local clock records (documented design tradeoff to run offline after activation).
 
 ## Reporting a Vulnerability
 

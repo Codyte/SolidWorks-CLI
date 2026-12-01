@@ -1,7 +1,7 @@
 English · [Português (Brasil)](README.pt-BR.md)
 
 # SolidWorks-CLI — AI for SOLIDWORKS from your agent
-[![Version](https://img.shields.io/badge/version-v0.34.0-0a6f94)](https://startautomation.com.br/en/solidworks-cli/)
+[![Version](https://img.shields.io/badge/version-v0.34.1-0a6f94)](https://startautomation.com.br/en/solidworks-cli/)
 [![Source](https://img.shields.io/badge/source-private-334155)](LICENSE)
 [![License](https://img.shields.io/badge/license-proprietary-b91c1c)](LICENSE)
 [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4)](https://startautomation.com.br/en/solidworks-cli/)
@@ -104,7 +104,7 @@ It verifies the package SHA-256 hash, installs under `%USERPROFILE%\.agents\skil
 ## Trial & Licensing
 
 - **14-day free trial:** Request a free 14-day evaluation license with your corporate email at **[startautomation.com.br/en/solidworks-cli/](https://startautomation.com.br/en/solidworks-cli/)**. Trials verify their start date once using a minimal 4-field payload (`v`, `machineId`, `serial`, `nonce`) and run offline for the rest of the 14-day window.
-- **Perpetual license — R$ 850 (launch batch):** One-time payment per machine, **never expires**, and **100% offline** — paid perpetual licenses never make a network call at any point in their life. Includes free hardware-replacement reissues under the EULA.
+- **Perpetual license — R$ 850 (launch batch):** One-time payment per machine, **never expires**, activated online once, then **100% offline**. Includes free hardware-replacement reissues under the EULA.
 
 ## Security & Legal
 
