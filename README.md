@@ -1,7 +1,7 @@
 English · [Português (Brasil)](README.pt-BR.md)
 
 # SolidWorks-CLI — AI for SOLIDWORKS from your agent
-[![Version](https://img.shields.io/badge/version-v0.34.2-0a6f94)](https://startautomation.com.br/en/solidworks-cli/)
+[![Version](https://img.shields.io/badge/version-v0.34.3-0a6f94)](https://startautomation.com.br/en/solidworks-cli/)
 [![Source](https://img.shields.io/badge/source-private-334155)](LICENSE)
 [![License](https://img.shields.io/badge/license-proprietary-b91c1c)](LICENSE)
 [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4)](https://startautomation.com.br/en/solidworks-cli/)
