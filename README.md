@@ -89,6 +89,15 @@ Browse the compact summary in **[docs/VERBS.md](docs/VERBS.md)** or the full sea
 | **Geometry Refs & API** | 7 | Persistent `@fN` face/edge handles, geometry queries, Ring-0 COM reflection & probing | [geometry-refs-and-api](https://startautomation.com.br/solidworks-cli/verbos/geometry-refs-and-api/) |
 | **Environment & Safety** | 8 | Install diagnostics, ROT sessions, health checks, path policy lookup, sealed KB, batch | [environment-and-safety](https://startautomation.com.br/solidworks-cli/verbos/environment-and-safety/) |
 
+## Technical Documentation
+
+- **[docs/VERBS.md](docs/VERBS.md)** — Complete catalog of all 92 CLI verbs, options, and JSON schemas.
+- **[docs/AGENTS.md](docs/AGENTS.md)** — Agent operating manual: rings, ROT attach, dry-run/sandbox loop, and invariants.
+- **[docs/SKILL.md](docs/SKILL.md)** — AI agent skill entry point and command permissions.
+- **[docs/INSTALL.md](docs/INSTALL.md)** — Installation, user-space PATH setup, and update guide.
+- **[docs/SPEC-DESIGN.md](docs/SPEC-DESIGN.md)** — Declarative JSON CAD specification format for `solid build --spec`.
+- **[docs/EULA.md](docs/EULA.md)** — Commercial End-User License Agreement.
+
 ## Installation
 
 One-line user-space bootstrap in PowerShell 7 (`pwsh`) — **zero UAC, zero scheduled tasks, zero Python**:

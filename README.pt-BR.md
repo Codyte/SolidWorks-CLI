@@ -89,6 +89,15 @@ Consulte o resumo em **[docs/VERBS.md](docs/VERBS.md)** ou a referência web pes
 | **Referências e API COM** | 7 | Handles persistentes `@fN`, consulta geométrica, reflexão COM Ring-0 e sondagem somente leitura | [geometry-refs-and-api](https://startautomation.com.br/solidworks-cli/verbos/geometry-refs-and-api/) |
 | **Ambiente e Segurança** | 8 | Diagnóstico local, sessões ROT, saúde do ambiente, política de pastas, KB selada, lote (batch) | [environment-and-safety](https://startautomation.com.br/solidworks-cli/verbos/environment-and-safety/) |
 
+## Documentação Técnica
+
+- **[docs/VERBS.md](docs/VERBS.md)** — Catálogo completo dos 92 verbos CLI, opções e esquemas JSON.
+- **[docs/AGENTS.md](docs/AGENTS.md)** — Manual operacional para agentes: anéis (Ring 0/1), conexão ROT, fluxo dry-run/sandbox e invariantes.
+- **[docs/SKILL.md](docs/SKILL.md)** — Ponto de entrada da skill para agentes de IA e permissões de comandos.
+- **[docs/INSTALL.md](docs/INSTALL.md)** — Guia de instalação, configuração de `PATH` no espaço do usuário e atualização.
+- **[docs/SPEC-DESIGN.md](docs/SPEC-DESIGN.md)** — Formato declarativo JSON de especificações CAD para `solid build --spec`.
+- **[docs/EULA.md](docs/EULA.md)** — Contrato de Licença Comercial (EULA).
+
 ## Instalação
 
 Instalação em uma linha no espaço do usuário em PowerShell 7 (`pwsh`) — **zero UAC, zero tarefas agendadas, zero Python**:
