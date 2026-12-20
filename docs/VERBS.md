@@ -2,7 +2,7 @@
 
 # Verbs
 
-198 help lines, 102 distinct verb names.
+202 help lines, 104 distinct verb names.
 
 
 ## `version`
@@ -36,6 +36,14 @@ Data keys: verbs?, globalOptions?, envelope?, verb?, wired?, option?, usage?, gl
 Live SOLIDWORKS sessions in the Running Object Table: moniker and pid; ring1Busy says whether a ring-1 call is running
 
 Data keys: ring1Busy, hint?; items[]: moniker, pid; count (shown? with --digest)
+
+## `daemon`
+
+`daemon [--action status|start|stop] [--idle-sec N]`
+
+Ring 0: inspects, starts, or stops the persistent solid.exe named-pipe daemon (status, start, stop; --idle-sec sets idle timeout in seconds, default 180). Example: daemon status
+
+Data keys: action, running, pipe, started?, stopped?, alreadyRunning?, alreadyStopped?, pid?, uptimeMs?, idleRemainingMs?, requestsServed?, warm?, solidworksCached?, cachedPid?
 
 ## `spec-check`
 
@@ -669,13 +677,21 @@ Ring 0: reads a sealed knowledge-base file (solid-kb1) under a valid commercial 
 
 Data keys: path, text, bytes, truncated
 
+## `changelog`
+
+`changelog [--since X.Y.Z] [--search TEXT] [--verb NAME] [--max N] [--full]`
+
+Ring 0: searches CHANGELOG.md by release (--since X.Y.Z), keyword (--search), or verb (--verb NAME); capped at --max N entries (default 20) and <= 9.5 KB inline unless --out-file is passed; --full keeps untruncated entry text. Example: changelog --since 0.35.0 --verb fillet
+
+Data keys: current, count, shown, truncated, entries; entries[]: version, date, section, text
+
 ## `feedback`
 
 `feedback [--draft] [--out FILE] [--max N] [--file PATH] [--apply]`
 
 Ring 0: drafts (--draft from local telemetry into workspace/feedback.md), previews (dry-run), or sends (--apply, requires solid.lic) a redacted Markdown friction report to the vendor. Example: feedback --file workspace/feedback.md
 
-Data keys: file?, url?, applied?, bytes, frictions, sha256?, redacted?, text?, warning?, next?, id?, prunedTelemetryFiles?, drafted?, outFile?, cursorSince?, scanned?, filteredNoise?
+Data keys: file?, url?, applied?, bytes, frictions, sha256?, redacted?, text?, warning?, next?, id?, prunedTelemetryFiles?, drafted?, outFile?, cursorSince?, scanned?, filteredNoise?, possiblyFixed?, possiblyFixedNote?
 
 ## `api-probe`
 
