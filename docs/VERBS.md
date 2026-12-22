@@ -2,7 +2,7 @@
 
 # Verbs
 
-202 help lines, 104 distinct verb names.
+217 help lines, 112 distinct verb names.
 
 
 ## `version`
@@ -43,7 +43,7 @@ Data keys: ring1Busy, hint?; items[]: moniker, pid; count (shown? with --digest)
 
 Ring 0: inspects, starts, or stops the persistent solid.exe named-pipe daemon (status, start, stop; --idle-sec sets idle timeout in seconds, default 180). Example: daemon status
 
-Data keys: action, running, pipe, started?, stopped?, alreadyRunning?, alreadyStopped?, pid?, uptimeMs?, idleRemainingMs?, requestsServed?, warm?, solidworksCached?, cachedPid?
+Data keys: action, running, pipe, started?, stopped?, alreadyRunning?, alreadyStopped?, pid?, uptimeMs?, idleRemainingMs?, requestsServed?, warm?, solidworksCached?, cachedPid?, ring1?
 
 ## `spec-check`
 
@@ -100,6 +100,62 @@ Data keys: before, after, identical, summary, added, removed, changed, truncated
 Deterministic QA over a solid 2.0 spec JSON, BOM JSON, model-tree fixture JSON, or live SOLIDWORKS model (DANGLING_DIM, MISSING_MATE, BROKEN_MATE, UNRESOLVED_REF, spec/BOM checks). Ring 0 for JSON files/fixtures; --live (or .SLDPRT/.SLDASM/.SLDDRW --file, --pid N) attaches to SOLIDWORKS; returns file, kind, strict, passed, errorCount, warningCount, findingCount, summary, shown, truncated, items, count (<= 9.5 KB inline); --strict exits 1 on findings with valid JSON. Example: rules-check --file specs/single-cyl.json --strict
 
 Data keys: file, kind, strict, passed, errorCount, warningCount, findingCount, summary?, shown, truncated, source?, docKind?, document?; items[]: ruleId, severity, objectId, message, next; count (shown? with --digest)
+
+## `offline-info`
+
+`offline-info (--file FILE | FILE) [--streams]`
+
+Ring 0, no SOLIDWORKS: reads native .SLDPRT/.SLDASM/.SLDDRW files directly (SW 2015+ and legacy OLE2 CFBF, FileShare.ReadWrite) and returns docType, containerFormat, swVersion, swYear, author, lastSavedBy, activeConfiguration, configCount, customPropCount, refCount, missingRefCount, hasPreviewPng, sheets, boundingBoxMm, unitSystem, and streamCount (--streams adds the stream inventory). Example: offline-info --file models/Assembly.SLDASM
+
+Data keys: file, fileName, docType, containerFormat, fileBytes, swVersion, swInternalVersion, swYear, activeConfiguration, configCount, customPropCount, refCount, missingRefCount, hasPreviewPng, previewPngBytes, streamCount, unitSystem?, appName?, author?, lastSavedBy?, title?, subject?, comments?, createdUtc?, modifiedUtc?, boundingBoxMm?, sheetCount?, sheets?, streams?, streamsTruncated?
+
+## `offline-props`
+
+`offline-props (--file FILE | FILE) [--config NAME] [--system]`
+
+Ring 0, no SOLIDWORKS: extracts OLE/OOXML SummaryInformation, document custom properties, and configuration-specific custom properties (--config filters to one configuration; --system includes ISolidWorksInformation system properties). Example: offline-props --file models/Bracket.SLDPRT
+
+Data keys: file, docType, containerFormat, activeConfiguration, summary, documentPropCount, documentProps, configProps, solidWorksInfo?, truncated?, shownDocumentProps?
+
+## `offline-configs`
+
+`offline-configs (--file FILE | FILE)`
+
+Ring 0, no SOLIDWORKS: lists all configurations of a .SLDPRT/.SLDASM file with id, name, active flag, material, hasPreviewPng, and customPropCount. Example: offline-configs --file models/Bracket.SLDPRT
+
+Data keys: file, docType, containerFormat, activeConfiguration; items[]: id, name, active, material?, hasPreviewPng, customPropCount; count (shown? with --digest)
+
+## `offline-refs`
+
+`offline-refs (--file FILE | FILE) [--recursive] [--depth N] [--search-dir DIR] [--limit N]`
+
+Ring 0, no SOLIDWORKS: extracts external component or drawing references and resolves each on disk (exact, same-folder, --search-dir, or missing); --recursive traverses nested assemblies up to --depth (default 8) and reports broken/missing files (<= 9.5 KB inline). Example: offline-refs --file models/Assembly.SLDASM --recursive
+
+Data keys: file, docType, recursive, totalRefs, resolvedCount, missingCount, shown, truncated, maxDepthReached?, missing?; items[]: name, docType, storedPath, resolvedPath, exists, resolvedVia, configuration?, instanceCount?, suppressedCount?, virtual?, sheet?, views?, depth?, parent?; count (shown? with --digest)
+
+## `offline-bom`
+
+`offline-bom (--file FILE | FILE) [--top-level] [--include-suppressed] [--search-dir DIR] [--limit N]`
+
+Ring 0, no SOLIDWORKS: builds a recursive offline BOM from a .SLDASM (or drawing referencing one) with aggregated quantities, partNumber, material, description, customProperties, and missing-file flags (--top-level skips sub-assembly expansion; --include-suppressed keeps suppressed instances; --search-dir adds fallback folder; --limit caps rows). Example: offline-bom --file models/Assembly.SLDASM
+
+Data keys: file, docType, mode, uniqueCount, totalQuantity, missingCount, shown, truncated, sourceDrawing?; items[]: item, fileName, path, exists, missing?, docType, configuration, quantity, partNumber?, material?, description?, swYear?, customProperties?; count (shown? with --digest)
+
+## `offline-thumb`
+
+`offline-thumb (--file FILE | FILE) [--out FILE] [--config NAME] [--sheet N] [--confirm] [--apply]`
+
+Ring 0, no SOLIDWORKS: inspects embedded PreviewPNG (or --config preview, or 0-based drawing --sheet preview) reporting available, bytes, width, height, sha256; with --out FILE extracts the PNG (dry run unless --apply; relative --out resolves under workspace/, --confirm overwrites or writes outside workspace/). Example: offline-thumb --file models/Assembly.SLDASM --out scratch/asm1.png --apply
+
+Data keys: file, docType, available, stream?, bytes?, width?, height?, sha256?, out?, wouldOverwrite?, wouldDo?, next?, written?
+
+## `offline-scan`
+
+`offline-scan (--dir DIR | DIR) [--recursive] [--kind part|assembly|drawing] [--props] [--limit N]`
+
+Ring 0, no SOLIDWORKS: batch-scans a folder of .SLDPRT/.SLDASM/.SLDDRW files (skipping ~$ locks) returning byKind counts, brokenRefFiles, totalMissingRefs, and per-file summary index (--recursive walks subfolders; --kind filters type; --props includes custom properties; --limit caps items <= 9.5 KB). Example: offline-scan --dir models
+
+Data keys: dir, recursive, totalFiles, byKind, brokenRefFiles, totalMissingRefs, parseErrorCount, shown, truncated; items[]: file, docType, swYear?, activeConfiguration?, configCount?, refCount?, missingRefCount?, customPropCount?, hasPreviewPng?, bytes?, customProps?, error?; count (shown? with --digest)
 
 ## `info`
 

@@ -8,13 +8,14 @@ allowed-tools: Bash(solid init:*) Bash(solid help:*)
 
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L13     253B  solid -->
-<!--   L18     1.5K  0. The working loop: boot, map, dry run, apply on a sandbox, verify -->
-<!--   L46     720B  Feedback loop (`solid feedback`) -->
+<!--   L13     405B  solid -->
+<!--   L19     1.5K  0. The working loop: boot, map, dry run, apply on a sandbox, verify -->
+<!--   L47     720B  Feedback loop (`solid feedback`) -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # solid
 Boot: shell `solid init --brief`; `codyte` MCP daemon `env`/`sessions`. Docs: `AGENTS.md`, `references/operations.md`.
+Ring-0 offline (SOLIDWORKS closed): `offline-info`, `offline-props`, `offline-configs`, `offline-refs`, `offline-bom`, `offline-thumb`, `offline-scan`.
 `help --json` | `help --search` | `help <v> --schema`.
 Shim only; 1 R1 call; dry-run; exit 0/1/2/3/4.
 <!-- BEGIN AGENTS-0 -->
