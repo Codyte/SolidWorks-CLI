@@ -95,11 +95,11 @@ Data keys: before, after, identical, summary, added, removed, changed, truncated
 
 ## `rules-check`
 
-`rules-check --file FILE [--strict] [--max N]`
+`rules-check [--file FILE | --fixture FILE | --input FILE | --live] [--strict] [--max N] [--pid N]`
 
-Ring 0, no SOLIDWORKS: deterministic QA over a solid 2.0 spec JSON or exported BOM JSON (missing PartNumber/Description, duplicate ids, unresolved refs, invalid dims). Returns file, kind, strict, passed, errorCount, warningCount, findingCount, shown, truncated, items, count (<= 9.5 KB inline); --strict exits 1 on failures with valid JSON. Example: rules-check --file specs/single-cyl.json --strict
+Deterministic QA over a solid 2.0 spec JSON, BOM JSON, model-tree fixture JSON, or live SOLIDWORKS model (DANGLING_DIM, MISSING_MATE, BROKEN_MATE, UNRESOLVED_REF, spec/BOM checks). Ring 0 for JSON files/fixtures; --live (or .SLDPRT/.SLDASM/.SLDDRW --file, --pid N) attaches to SOLIDWORKS; returns file, kind, strict, passed, errorCount, warningCount, findingCount, summary, shown, truncated, items, count (<= 9.5 KB inline); --strict exits 1 on findings with valid JSON. Example: rules-check --file specs/single-cyl.json --strict
 
-Data keys: file, kind, strict, passed, errorCount, warningCount, findingCount, shown, truncated; items[]: ruleId, severity, objectId, message; count (shown? with --digest)
+Data keys: file, kind, strict, passed, errorCount, warningCount, findingCount, summary?, shown, truncated, source?, docKind?, document?; items[]: ruleId, severity, objectId, message, next; count (shown? with --digest)
 
 ## `info`
 
@@ -687,11 +687,11 @@ Data keys: current, count, shown, truncated, entries; entries[]: version, date, 
 
 ## `feedback`
 
-`feedback [--draft] [--out FILE] [--max N] [--file PATH] [--apply]`
+`feedback [--note TEXT] [--title T] [--draft] [--out FILE] [--since ISO] [--all] [--file FILE] [--kind K] [--contact EMAIL] [--archive] [--history] [--max N] [--reset-cursor] [--workspace DIR] [--redact] [--dry-run] [--apply]`
 
-Ring 0: drafts (--draft from local telemetry into workspace/feedback.md), previews (dry-run), or sends (--apply, requires solid.lic) a redacted Markdown friction report to the vendor. Example: feedback --file workspace/feedback.md
+Ring 0 (Feedback Standard v2): drafts, previews (dry-run), lists history, resets cursor, or sends (--apply) a redacted report. Example: feedback --draft --out workspace/feedback.md
 
-Data keys: file?, url?, applied?, bytes, frictions, sha256?, redacted?, text?, warning?, next?, id?, prunedTelemetryFiles?, drafted?, outFile?, cursorSince?, scanned?, filteredNoise?, possiblyFixed?, possiblyFixedNote?
+Data keys: mode, applied, kind, title, file, bytes, counts, redacted, sha256, text, contact, duplicateWarning, possiblyFixed, ref, id, archivedTo, warning, error, errorCode, next, textFile?, textTruncated?, url?, written?, scanned?, filteredNoise?, added?, skippedDuplicates?, frictions?, items?, count?, cursorSince?, deleted?, prunedTelemetryFiles?, reset?, help?, usage?, options?, possiblyFixedNote?, drafted?, outFile?
 
 ## `api-probe`
 
