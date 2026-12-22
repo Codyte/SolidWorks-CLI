@@ -8,14 +8,14 @@ allowed-tools: Bash(solid init:*) Bash(solid help:*)
 
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L13     224B  solid -->
+<!--   L13     253B  solid -->
 <!--   L18     1.5K  0. The working loop: boot, map, dry run, apply on a sandbox, verify -->
 <!--   L46     720B  Feedback loop (`solid feedback`) -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # solid
-Boot: `solid init --brief`. Docs: `AGENTS.md`, `references/operations.md`.
-`codyte` MCP | `help --json` | `help --search` | `help <v> --schema`.
+Boot: shell `solid init --brief`; `codyte` MCP daemon `env`/`sessions`. Docs: `AGENTS.md`, `references/operations.md`.
+`help --json` | `help --search` | `help <v> --schema`.
 Shim only; 1 R1 call; dry-run; exit 0/1/2/3/4.
 <!-- BEGIN AGENTS-0 -->
 ## 0. The working loop: boot, map, dry run, apply on a sandbox, verify
@@ -48,4 +48,5 @@ Shim only; 1 R1 call; dry-run; exit 0/1/2/3/4.
 <!-- BEGIN START-CLI FEEDBACK -->
 ## Feedback loop (`solid feedback`)
 
-> Full manual truncated to stay <= 3 KB in showcase mirror. Complete package docs: https://startautomation.com.br/solidworks-cli/
+Log real CLI bugs, gaps, and workarounds in `workspace/feedback.md` while working, never agent typos, never interrupting. At the end of a block offer to send. When the user asks to send feedback (also from the trial e-mail): run `solid feedback --draft`, read the draft, drop false positives, add the user's own opinion in `## O`, then run `solid feedback --file workspace/feedback.md --archive --apply`. The request is the approval, unless the user asked to read it first: then show the preview text and wait. For one remark use `solid feedback --note "..."`. Never invent an opinion for the user; ask for it in one short question if they gave none.
+<!-- END START-CLI FEEDBACK -->
