@@ -2,7 +2,7 @@
 
 # Verbs
 
-217 help lines, 112 distinct verb names.
+219 help lines, 113 distinct verb names.
 
 
 ## `version`
@@ -156,6 +156,14 @@ Data keys: file, docType, available, stream?, bytes?, width?, height?, sha256?, 
 Ring 0, no SOLIDWORKS: batch-scans a folder of .SLDPRT/.SLDASM/.SLDDRW files (skipping ~$ locks) returning byKind counts, brokenRefFiles, totalMissingRefs, and per-file summary index (--recursive walks subfolders; --kind filters type; --props includes custom properties; --limit caps items <= 9.5 KB). Example: offline-scan --dir models
 
 Data keys: dir, recursive, totalFiles, byKind, brokenRefFiles, totalMissingRefs, parseErrorCount, shown, truncated; items[]: file, docType, swYear?, activeConfiguration?, configCount?, refCount?, missingRefCount?, customPropCount?, hasPreviewPng?, bytes?, customProps?, error?; count (shown? with --digest)
+
+## `preview`
+
+`preview (--file FILE | FILE) [--out FILE] [--views LIST] [--size N] [--bg light|dark] [--find TEXT] [--focus NAME] [--crop X1,Y1,X2,Y2] [--no-png] [--gallery] [--ruler] [--config NAME] [--sheet N] [--confirm] [--apply]`
+
+Ring 0 headless PNG previewer for .SLDPRT/.SLDASM/.SLDDRW, solid specs, and model-tree fixtures. Defaults --views to all (operator,audit,wireframe,refs) on single full-target PNG and operator on --no-png/--find/--focus/--crop/--gallery; returns availableViews, selectedViews, views, summary, and contextual hints (<= 9.5 KB); dry run unless --apply (--out relative to workspace/, --size 320..2400, --bg light|dark, --ruler adds grid, --config/--sheet select native preview, --confirm overwrites). Example: preview --file specs/single-cyl.json --out scratch/cyl.png --apply
+
+Data keys: file, docType, source, bg, size, ruler, noPng, availableViews, selectedViews, views, summary, hints, matches?, focus?, crop?, written?, wouldDo?, next?
 
 ## `info`
 
